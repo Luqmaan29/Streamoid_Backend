@@ -1,4 +1,4 @@
-# Streamoid Backend
+# Product Management Backend API
 
 This is a backend service built with FastAPI for managing a product catalog. It allows uploading product data via CSV, listing products with pagination, and searching/filtering products.
 
