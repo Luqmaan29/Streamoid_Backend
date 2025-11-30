@@ -4,12 +4,9 @@ import csv
 from database import Base, engine, get_db
 from models import Product
 
-# Create tables if they don't exist
-Base.metadata.create_all(bind=engine)
-
 app = FastAPI(title="Streamoid Backend")
 
-# ------------------- CSV UPLOAD -------------------
+#upload the csv
 @app.post("/upload")
 async def upload_csv(file: UploadFile = File(...), db: Session = Depends(get_db)):
     try:
@@ -69,7 +66,7 @@ async def upload_csv(file: UploadFile = File(...), db: Session = Depends(get_db)
         raise HTTPException(status_code=500, detail=f"Upload failed: {str(e)}")
 
 
-# ------------------- GET PRODUCTS (PAGINATION) -------------------
+#get the product 
 @app.get("/products")
 def get_products(page: int = 1, limit: int = 10, db: Session = Depends(get_db)):
     skip = (page - 1) * limit
@@ -77,7 +74,7 @@ def get_products(page: int = 1, limit: int = 10, db: Session = Depends(get_db)):
     return products
 
 
-# ------------------- SEARCH PRODUCTS -------------------
+#search the product
 @app.get("/products/search")
 def search_products(
     brand: str = None,
@@ -88,7 +85,7 @@ def search_products(
 ):
     query = db.query(Product)
     
-    # Case-insensitive search for brand and color
+    #make search case-insensitive
     if brand:
         query = query.filter(Product.brand.ilike(f"%{brand}%"))
     if color:

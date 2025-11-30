@@ -79,3 +79,18 @@ This is a backend service built with FastAPI for managing a product catalog. It 
     - `color`: Filter by color (case-insensitive)
     - `minPrice`: Minimum price
     - `maxPrice`: Maximum price
+
+## Screenshots
+
+### Upload API
+![Upload API 1](images/upload1.png)
+![Upload API 2](images/upload2.png)
+
+### Get Products API
+![Get Products 1](images/get1.png)
+![Get Products 2](images/get2.png)
+
+### Search API
+![Search API 1](images/search1.png)
+![Search API 2](images/search2.png)
+
